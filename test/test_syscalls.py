@@ -496,12 +496,12 @@ class TestSetup(object):
         syscall_definitions = get_test_data_path("syscall_definitions.pickle")
         t = Trace.Trace(strace_path, syscall_definitions)
         arch_prctl_call = t.syscalls[3]
-        assert arch_prctl_call.args[0].value == ["ARCH_SET_FS"]
+        assert arch_prctl_call.args[0].value == "ARCH_SET_FS"
         assert arch_prctl_call.args[1].value == "0x7f75b62c3400"
         assert arch_prctl_call.ret == (0, None)
 
         bad_arch_prctl_call = t.syscalls[4]
-        assert bad_arch_prctl_call.args[0].value == ["0x3001 /* ARCH_??? */"]
+        assert bad_arch_prctl_call.args[0].value == "0x3001 /* ARCH_??? */"
         assert bad_arch_prctl_call.args[1].value == "0x7ffcf11e3030"
         assert bad_arch_prctl_call.ret == (-1, "EINVAL")
 

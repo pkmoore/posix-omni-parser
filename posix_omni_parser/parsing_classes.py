@@ -796,7 +796,7 @@ def cast_args(syscall_name, syscall_type, syscall_definitions, string_args):
     if DEBUG:
         print("Syscall Name:", syscall_name)
     casted_args = []
-    if syscall_definition.definition != None:
+    if syscall_definition!=None and syscall_definition.definition != None:
         for definition_parameter in syscall_definition.definition.parameters:
             if DEBUG:
                 print("Definition Parameter:", definition_parameter)
