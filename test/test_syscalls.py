@@ -399,6 +399,7 @@ class TestSignals(object):
         syscall_definitions = get_test_data_path("syscall_definitions.pickle")
         t = Trace.Trace(strace_path, syscall_definitions)
         sigprocmask_call = t.syscalls[1]
+        #we added this statement for backwards compatibility with Travis CI
         assert sigprocmask_call.args[0].value == "SIG_UNBLOCK" or sigprocmask_call.args[0].value == ["SIG_UNBLOCK"]
         assert sigprocmask_call.args[1].value == "[RTMIN RT_1]"
         assert sigprocmask_call.args[2].value == "NULL"
