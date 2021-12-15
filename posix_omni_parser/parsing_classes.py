@@ -52,8 +52,8 @@ class UnimplementedType(ParsingClass):
 class MissingValue(ParsingClass):
     def __init__(self, ev, string_args):
         self.expected_value = ev
-        #addition
-        self.value=self.expected_value
+        # addition
+        self.value = self.expected_value
         try:
             # this can happen when a structure is not dereferenced.
             self.given_value = string_args[0]
@@ -461,12 +461,12 @@ class Sockaddr(ParsingClass):
         sockaddr_args.append(string_args.pop(0))
         # lets use these arguments to construct the value of the Sockaddr object.
         # check if the last value is not null
-        if sockaddr_args[-1]=="NULL":
+        if sockaddr_args[-1] == "NULL":
             self.value = "NULL"
             return
         else:
             self.value = []
-        # the first argument of sockaddr should start with a '{'
+            # the first argument of sockaddr should start with a '{'
             assert sockaddr_args[0].startswith("{"), (
                 "First argument of sockaddr "
                 + "structure does not start with a '{'"
@@ -474,7 +474,7 @@ class Sockaddr(ParsingClass):
                 + str(sockaddr_args)
             )
 
-        # and the last one should end with a '}'
+            # and the last one should end with a '}'
             while True:
 
                 # keep extracting tokens until the closing curly bracket is found
@@ -482,8 +482,6 @@ class Sockaddr(ParsingClass):
 
                 if sockaddr_args[-1].endswith("}"):
                     break
-
-       
 
             # first item must show the sock address family
             sa_family = sockaddr_args.pop(0)
@@ -796,7 +794,7 @@ def cast_args(syscall_name, syscall_type, syscall_definitions, string_args):
     if DEBUG:
         print("Syscall Name:", syscall_name)
     casted_args = []
-    if syscall_definition!=None and syscall_definition.definition != None:
+    if syscall_definition != None and syscall_definition.definition != None:
         for definition_parameter in syscall_definition.definition.parameters:
             if DEBUG:
                 print("Definition Parameter:", definition_parameter)
